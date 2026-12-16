@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Journey · 1st Anniversary (16 December)</title>
+  <meta name="description" content="Our 1st Anniversary on December 16th — an explanation of love to hear, our timeline, and our favorite memories together." />
+
+  <!-- Romantic Editorial Fonts with graceful local fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="story-data.js"></script>
+  <script defer src="ambient-audio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Ambient Candlelight Particles -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Act I: Wax-Seal Envelope Intro -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="envelope-card">
+      <p class="eyebrow" id="intro-date-badge">16 December · 1st Anniversary</p>
+      <h1 id="intro-title" class="intro-title">For <span data-bind="partnerName">My Love</span></h1>
+      <p class="intro-subtitle">
+        I made a small corner of the universe just for us — to mark our first year together
+        and give you an explanation of love you can both read and hear.
+      </p>
+
+      <button type="button" id="open-envelope-btn" class="wax-seal-btn">
+        <span class="wax-seal-crest" aria-hidden="true">♥</span>
+        <span class="wax-seal-label">Open Our Journey</span>
+      </button>
+
+      <p class="intro-hint">Best experienced with sound on</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Discreet Personalize Trigger -->
+  <header class="site-header" id="top">
+    <a href="#top" class="brand-mark">
+      <span class="brand-heart" aria-hidden="true">✦</span>
+      <span data-bind="title">Our Journey</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Story sections">
+      <a href="#listen">Hear My Heart</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#gallery">Our Pics</a>
+      <a href="#reasons">12 Reasons</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="quick-sound-btn" class="icon-pill" aria-label="Toggle ambient music" aria-pressed="false">
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span id="quick-sound-label">Melody Off</span>
+      </button>
+      <button type="button" id="open-customize-btn" class="icon-pill subtle-pill" title="Personalize names, pics & audio">
+        <span>Customize</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Act II: Hero & Live December 16 Timekeeper -->
+    <section class="hero section-reveal" aria-labelledby="hero-heading">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <p class="hero-kicker" data-bind="anniversaryLabel">1st Anniversary · 16 December</p>
+      <h1 id="hero-heading" class="hero-title">
+        One Year of <em data-bind="title">Our Journey</em>
+      </h1>
+      <p class="hero-subtitle" data-bind="subtitle">
+        An Explanation of Love to Hear
+      </p>
+
+      <div class="anniversary-status-pill" id="anniversary-status-pill" aria-live="polite">
+        Counting every heartbeat since December 16
+      </div>
+
+      <!-- Live Time Together Counter -->
+      <div class="timekeeper" aria-label="Time spent together">
+        <div class="time-unit">
+          <span class="time-value" id="count-days">365</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-divider" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <span class="time-value" id="count-hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-divider" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <span class="time-value" id="count-minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-divider" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <span class="time-value" id="count-seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#listen" class="btn-primary">
+          <span aria-hidden="true">▶</span> Listen to My Love
+        </a>
+        <a href="#gallery" class="btn-secondary">View Our Memories</a>
+      </div>
+    </section>
+
+    <!-- Act III: Explanation of Love to Hear (Synced Audio + Voice Narrative Stage) -->
+    <section id="listen" class="listen-section section-reveal" aria-labelledby="listen-heading">
+      <div class="section-header">
+        <p class="eyebrow">Press Play &amp; Close Your Eyes</p>
+        <h2 id="listen-heading">An Explanation of Love to Hear</h2>
+        <p class="section-lead">
+          Every word below was written for you. Play the message to hear it aloud with ambient music,
+          or tap any chapter to jump right to that thought.
+        </p>
+      </div>
+
+      <div class="audio-stage">
+        <!-- Player Controls Panel -->
+        <div class="player-card">
+          <div class="vinyl-emblem" id="vinyl-emblem" aria-hidden="true">
+            <div class="vinyl-ring"></div>
+            <div class="vinyl-core">16·12</div>
+          </div>
+
+          <div class="player-meta">
+            <span class="player-badge" id="audio-mode-badge">Voice + Ambient Piano</span>
+            <h3 id="track-title" data-bind="trackTitle">Why My Heart Chose You (December 16)</h3>
+            <p id="track-subtitle" data-bind="trackSubtitle">Press play to hear my explanation of love</p>
+          </div>
+
+          <!-- Animated Visualizer Bars -->
+          <div class="visualizer" id="visualizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="progress-wrap">
+            <span id="time-current" class="time-stamp">0:00</span>
+            <input
+              type="range"
+              id="audio-seek"
+              class="seek-slider"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Seek love message progress"
+            />
+            <span id="time-total" class="time-stamp">1:15</span>
+          </div>
+
+          <!-- Transport Controls -->
+          <div class="transport-controls">
+            <button type="button" id="prev-verse-btn" class="ctrl-btn" aria-label="Previous chapter">
+              ‹ Prev
+            </button>
+            <button type="button" id="play-pause-btn" class="ctrl-btn play-main" aria-label="Play explanation of love">
+              ▶ Play Love Note
+            </button>
+            <button type="button" id="next-verse-btn" class="ctrl-btn" aria-label="Next chapter">
+              Next ›
+            </button>
+          </div>
+
+          <div class="player-toggles">
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggle-ambient-melody" checked />
+              <span>Ambient Piano</span>
+            </label>
+            <label class="toggle-chip" id="voice-toggle-wrap">
+              <input type="checkbox" id="toggle-voice-narration" checked />
+              <span>Spoken Voice</span>
+            </label>
+          </div>
+
+          <audio id="custom-audio" preload="metadata"></audio>
+        </div>
+
+        <!-- Synced Love Letter Chapters -->
+        <div class="letter-transcript" id="letter-transcript" aria-label="Explanation of love chapters">
+          <!-- Populated dynamically by app.js from story-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Act IV: Our First Year Timeline -->
+    <section id="timeline" class="timeline-section section-reveal" aria-labelledby="timeline-heading">
+      <div class="section-header">
+        <p class="eyebrow">Dec 16, 2025 → Dec 16, 2026</p>
+        <h2 id="timeline-heading">Chapters of Our First Year</h2>
+        <p class="section-lead">
+          Every season brought us closer. Tap any memory card to read the hidden note behind the moment.
+        </p>
+      </div>
+
+      <div class="timeline-track" id="timeline-track">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Act V: Our Pictures — Polaroid Keepsake Gallery -->
+    <section id="gallery" class="gallery-section section-reveal" aria-labelledby="gallery-heading">
+      <div class="section-header">
+        <p class="eyebrow">Captured Moments</p>
+        <h2 id="gallery-heading">Pictures of Us</h2>
+        <p class="section-lead">
+          Each frame holds a favorite memory. Click any photo to view it up close — or open
+          <button type="button" class="inline-link-btn" id="gallery-add-pics-btn">Customize &amp; Add Pics</button>
+          to drop in new photos anytime.
+        </p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroid-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Act VI: 12 Reasons My Heart Chose You -->
+    <section id="reasons" class="reasons-section section-reveal" aria-labelledby="reasons-heading">
+      <div class="section-header">
+        <p class="eyebrow">12 Months · 12 Promises</p>
+        <h2 id="reasons-heading">Why I Love You</h2>
+        <p class="section-lead">Tap each golden keepsake card to turn it over.</p>
+        <button type="button" id="reveal-all-reasons-btn" class="btn-secondary small-btn">
+          Reveal All Cards
+        </button>
+      </div>
+
+      <div class="reasons-grid" id="reasons-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Act VII: Grand Finale -->
+    <section class="finale-section section-reveal" aria-labelledby="finale-heading">
+      <div class="finale-card">
+        <p class="eyebrow">Happy 1st Anniversary · December 16</p>
+        <h2 id="finale-heading" data-bind="finaleHeading">Here's to Year Two, and Every Year After</h2>
+        <p class="finale-message" data-bind="finaleMessage">
+          One year down, a lifetime of stories left to tell. Thank you for letting me love you,
+          learn you, and walk beside you since December 16th.
+        </p>
+        <p class="finale-signature">
+          <span data-bind="finaleSignature">With all my love, always</span>,
+          <strong data-bind="senderName">Forever Yours</strong>
+        </p>
+
+        <div class="finale-actions">
+          <button type="button" id="celebrate-btn" class="btn-primary">
+            ✨ Celebrate December 16
+          </button>
+          <a href="#listen" class="btn-secondary">Hear the Letter Again</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Crafted with love for our 1st Anniversary · December 16</p>
+  </footer>
+
+  <!-- Photo Lightbox Dialog -->
+  <dialog id="lightbox-dialog" class="modal-dialog lightbox-dialog" aria-labelledby="lightbox-caption">
+    <button type="button" class="dialog-close" id="close-lightbox-btn" aria-label="Close photo">✕</button>
+    <figure class="lightbox-figure">
+      <div id="lightbox-media-slot" class="lightbox-media-slot"></div>
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      <p id="lightbox-subnote" class="lightbox-subnote"></p>
+    </figure>
+  </dialog>
+
+  <!-- Discreet Personalize & Photo/Audio Preview Dialog -->
+  <dialog id="customize-dialog" class="modal-dialog customize-dialog" aria-labelledby="customize-title">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">Personal Studio</p>
+        <h2 id="customize-title">Personalize Names, Pics &amp; Voice</h2>
+      </div>
+      <button type="button" class="dialog-close" id="close-customize-btn" aria-label="Close studio">✕</button>
+    </div>
+
+    <div class="customize-body">
+      <p class="customize-note">
+        Test your own photos, names, and voice recording right here immediately, or edit
+        <code>story-data.js</code> and drop files in <code>assets/</code> to save permanently.
+      </p>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Partner's Name</span>
+          <input type="text" id="input-partner-name" placeholder="e.g. Ananya" />
+        </label>
+        <label class="field">
+          <span>Your Name / Signature</span>
+          <input type="text" id="input-sender-name" placeholder="e.g. Veera" />
+        </label>
+        <label class="field">
+          <span>Story Start Date</span>
+          <input type="date" id="input-start-date" />
+        </label>
+        <label class="field">
+          <span>Upload Voice / Song (Optional)</span>
+          <input type="file" id="input-audio-file" accept="audio/*" />
+        </label>
+      </div>
+
+      <div class="field full-width">
+        <span>Add Your Pictures (Select multiple photos to preview in Timeline &amp; Gallery)</span>
+        <input type="file" id="input-photo-files" accept="image/*" multiple />
+      </div>
+
+      <div class="customize-actions">
+        <button type="button" id="apply-customize-btn" class="btn-primary">Apply Preview</button>
+        <button type="button" id="reset-customize-btn" class="btn-secondary">Reset Defaults</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
